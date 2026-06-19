@@ -1,0 +1,35 @@
+# Secrets — never commit a real .env
+.env
+
+# Generated itineraries (keep the folder via .gitkeep, ignore the contents)
+outputs/*
+!outputs/.gitkeep
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Editor / OS noise
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Evaluation runs (keep folder + dataset, ignore generated result JSON)
+eval/results/*.json
+
+# Exported LangSmith traces (local corpus of real conversations)
+eval/langsmith_export/
+
+# Personal — kept local, NOT published to the public repo
+INTERVIEW.md
+LICENSE

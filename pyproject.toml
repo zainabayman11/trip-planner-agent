@@ -1,0 +1,21 @@
+# Minimal project metadata + test configuration.
+#
+# WHY this file (it isn't in the original sketch but earns its place):
+# - It points pytest at the `src/` layout via `pythonpath`, so tests can simply
+#   `import trip_agent` without any sys.path hacks or an editable install. The
+#   "src layout" keeps the importable package separate from project files, which
+#   prevents accidentally importing half-built modules from the repo root.
+# - `pip install -e .` also works for anyone who prefers that.
+
+[project]
+name = "trip-planner-agent"
+version = "1.0.0"
+description = "A LangGraph tool-calling agent that plans trips by autonomously choosing external travel APIs."
+readme = "README.md"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+# Make `src/` importable during tests and keep output focused.
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"

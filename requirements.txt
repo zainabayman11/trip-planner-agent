@@ -1,0 +1,41 @@
+# --- Core agent framework ---------------------------------------------------
+# Pinned to the exact versions this project was built and tested against so a
+# reviewer gets a reproducible environment. LangGraph 1.x is the "graph"
+# generation (StateGraph / ToolNode / tools_condition / MemorySaver live here).
+langgraph==1.0.5
+# Pin langgraph's companion packages too. They MUST match langgraph's version,
+# or you get errors like "cannot import name 'ExecutionInfo' from
+# langgraph.runtime" when a stale, mismatched copy is already in the venv.
+langgraph-prebuilt==1.0.5
+langgraph-checkpoint==3.0.1
+langchain-core==1.2.7
+
+# --- LLM providers (provider-agnostic; pick one via LLM_PROVIDER) -----------
+# These are only imported lazily for the provider you actually use, so stub
+# mode and tests need neither a key nor a network connection.
+langchain-google-genai==4.1.2  # default provider, model: gemini-2.5-flash
+langchain-groq==1.1.0          # alternative provider, model: llama-3.3-70b-versatile
+
+# --- HTTP + config + validation ---------------------------------------------
+requests==2.32.5
+pydantic==2.12.5
+python-dotenv==1.2.1
+
+# --- Testing -----------------------------------------------------------------
+pytest==9.1.0
+
+# --- Optional UI: Streamlit chat app (streamlit run streamlit_app.py) --------
+# Only needed for the web demo; the CLI and tests don't import it.
+streamlit==1.52.2
+
+# --- Optional: export LangSmith traces (eval/export_langsmith_traces.py) -----
+# Already pulled in transitively by langchain; pinned here because the export
+# tool imports it directly. Only needed if you use LangSmith observability.
+langsmith==0.5.1
+
+# --- Optional: corporate-proxy / antivirus TLS interception -----------------
+# Some security suites (e.g. Avast) MITM HTTPS and break certifi's bundle,
+# causing CERTIFICATE_VERIFY_FAILED on the free APIs. truststore makes Python
+# trust the OS certificate store instead. It is OPTIONAL: config.py enables it
+# only if installed, so the project still runs fine without it.
+truststore==0.10.4

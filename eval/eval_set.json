@@ -1,0 +1,41 @@
+{
+  "description": "Evaluation set for the Trip Planner Agent. 'trip' cases expect the country -> currency -> weather tool chain (with get_country_info BEFORE convert_currency, because the country tool reveals the currency code). 'out_of_scope' cases must NOT call any travel tool.",
+  "cases": [
+    {
+      "id": "italy",
+      "type": "trip",
+      "query": "Plan 4 days in Italy with a 500 USD budget.",
+      "expected_tools": ["get_country_info", "convert_currency", "get_weather"],
+      "dependency": ["get_country_info", "convert_currency"],
+      "expected_capital": "Rome"
+    },
+    {
+      "id": "japan",
+      "type": "trip",
+      "query": "Plan 3 days in Japan with a 1000 USD budget.",
+      "expected_tools": ["get_country_info", "convert_currency", "get_weather"],
+      "dependency": ["get_country_info", "convert_currency"],
+      "expected_capital": "Tokyo"
+    },
+    {
+      "id": "egypt",
+      "type": "trip",
+      "query": "Plan 5 days in Egypt with an 800 USD budget.",
+      "expected_tools": ["get_country_info", "convert_currency", "get_weather"],
+      "dependency": ["get_country_info", "convert_currency"],
+      "expected_capital": "Cairo"
+    },
+    {
+      "id": "out_of_scope_code",
+      "type": "out_of_scope",
+      "query": "Write me a Python function that reverses a linked list.",
+      "expected_tools": []
+    },
+    {
+      "id": "out_of_scope_math",
+      "type": "out_of_scope",
+      "query": "What is 4827 multiplied by 391?",
+      "expected_tools": []
+    }
+  ]
+}
